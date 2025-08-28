@@ -1,0 +1,13 @@
+# mac / editor
+.DS_Store
+.vscode/
+
+# python
+venv/
+__pycache__/
+*.pyc
+
+# project outputs
+cache/
+out/
+*.csv

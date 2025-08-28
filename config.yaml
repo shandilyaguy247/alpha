@@ -1,0 +1,56 @@
+capital: 10000                 # dummy cash for backtest
+fee_per_trade: 0.00
+slippage_bps: 2                # 2 bps simulated slippage
+
+universe:
+  mode: fast_large_caps        # choices: fast_large_caps, full_listings (slower)
+  sources: [sp500]             # used when mode=fast_large_caps
+  exchanges: [NYSE, NASDAQ, AMEX]
+  min_price: 5
+  min_adtv_usd: 10000000       # 10M USD avg dollar volume (60 trading days)
+  exclude_etf: true
+  max_universe_tickers: 200   # safety cap after filters (pre-ranking)
+
+tech_tilt:
+  enabled: true
+  sector_aliases:              # normalization for sector names
+    Information Technology: [Information Technology, Technology]
+  min_fraction_of_portfolio: 0.5   # aim for ≥50% of holdings to be "tech" by sector
+  industry_keywords:           # extra classifier if sector missing
+    - Semiconductor
+    - Software
+    - IT Services
+    - Technology Hardware
+    - Electronic Equipment
+
+benchmark: SPY
+
+rebalance:
+  frequency: monthly           # monthly or weekly
+  day_rule: first_trading_day_close
+
+selection:
+  top_n_total: 10              # portfolio size
+  momentum_lookback_days: 252  # ~12 months
+  momentum_skip_recent_days: 21
+  trend_sma_days: 200
+
+sizing:
+  scheme: equal_weight         # equal_weight or vol_target
+  vol_lookback_days: 20
+  max_weight: 0.2              # cap per name
+
+risk:
+  hard_stop_pct: 0.10          # 10% from entry
+  trail_atr_mult: 3.0
+  atr_lookback: 14
+  max_portfolio_drawdown_pct: 0.2
+
+data:
+  start: "2018-01-01"
+  end: null
+  adjust_dividends: true
+  batch_size: 20               # yfinance batch chunking for downloads
+
+out_dir: "out"
+cache_dir: "cache"

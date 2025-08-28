@@ -1,0 +1,10 @@
+pandas==2.2.2
+numpy==1.26.4
+yfinance==0.2.54
+matplotlib==3.9.0
+scipy==1.13.1
+pandas_ta==0.3.14b0
+PyYAML==6.0.2
+requests==2.32.3
+lxml==5.2.2
+pandas_datareader==0.10.0
